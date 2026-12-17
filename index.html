@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresh Food — Online Grocery Shopping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" id="brandLogo" aria-label="Fresh Food Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Fresh Food</strong>
+          <small>Kolkata • 15–20 mins</small>
+        </span>
+      </a>
+
+      <div class="search-wrap" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Search fresh tomatoes, apples, milk, bread..." autocomplete="off" aria-label="Search groceries" />
+        <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="Clear search">&times;</button>
+      </div>
+
+      <nav class="header-actions" aria-label="Main navigation">
+        <button type="button" class="nav-btn" id="navHomeBtn" data-route="home">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Shop</span>
+        </button>
+
+        <button type="button" class="nav-btn" id="navWishlistBtn" data-route="wishlist">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+          <span>Saved</span>
+          <span class="badge hidden" id="wishlistBadge">0</span>
+        </button>
+
+        <button type="button" class="nav-btn" id="navOrdersBtn" data-route="orders">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
+          <span>Orders</span>
+          <span class="badge badge-dark hidden" id="ordersBadge">0</span>
+        </button>
+
+        <button type="button" class="cart-pill" id="navCartBtn" data-route="cart" aria-label="View Cart">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+          <span id="cartCountText">0 items</span>
+          <span class="cart-divider">•</span>
+          <strong id="cartTotalText">₹0</strong>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Announcement Strip -->
+  <div class="offer-strip">
+    <div class="container offer-strip-inner">
+      <span>Free express delivery on orders above <strong>₹499</strong></span>
+      <span class="offer-codes">Use code <button type="button" class="code-chip" data-copy-code="FRESH10">FRESH10</button> for 10% off or <button type="button" class="code-chip" data-copy-code="WELCOME50">WELCOME50</button> for ₹50 off</span>
+    </div>
+  </div>
+
+  <!-- Main View Container -->
+  <main id="appMain" class="container app-main">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active" aria-label="Fresh Food Storefront">
+      <div class="hero-card">
+        <img src="images/hero.jpg" alt="Fresh organic vegetables, fruits, milk, and bread on a wooden table" class="hero-img" />
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="hero-eyebrow">Farm-fresh daily • Delivered in 15–20 mins</span>
+          <h1>Fresh groceries brought straight to your kitchen.</h1>
+          <p>Handpicked vegetables, seasonal fruits, dairy essentials, and pantry staples from trusted local farms.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="heroShopBtn">Shop Fresh Now</button>
+            <button type="button" class="btn btn-ghost-light" id="heroOffersBtn">Apply FRESH10</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-row">
+        <div class="trust-item">
+          <div class="trust-icon">⚡</div>
+          <div>
+            <strong>15–20 Min Delivery</strong>
+            <span>Fast doorstep drop across town</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🌿</div>
+          <div>
+            <strong>100% Freshness Check</strong>
+            <span>Sorted by hand every morning</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">💳</div>
+          <div>
+            <strong>Demo Payment Gateway</strong>
+            <span>UPI, Card, Net Banking &amp; COD</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">↩️</div>
+          <div>
+            <strong>Instant Replacement</strong>
+            <span>Zero questions on quality issues</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar" id="catalogSection">
+        <div class="category-chips" id="categoryChips" role="tablist" aria-label="Product categories">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="toolbar-right">
+          <span class="results-count" id="resultsCount">12 products</span>
+          <label class="sr-only" for="sortSelect">Sort products</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Top Rated</option>
+            <option value="discount-desc">Biggest Discount</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- PRODUCT DETAIL VIEW -->
+    <section id="view-product" class="view hidden" aria-label="Product details">
+      <div id="productDetailContainer">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- WISHLIST VIEW -->
+    <section id="view-wishlist" class="view hidden" aria-label="Saved items">
+      <div class="page-head">
+        <div>
+          <h2>Saved Items</h2>
+          <p class="muted">Keep your weekly grocery favorites handy for quick ordering.</p>
+        </div>
+        <button type="button" class="btn btn-outline" data-route="home">Continue Shopping</button>
+      </div>
+      <div id="wishlistGrid" class="product-grid"></div>
+    </section>
+
+    <!-- CART VIEW -->
+    <section id="view-cart" class="view hidden" aria-label="Shopping cart">
+      <div class="page-head">
+        <div>
+          <h2>Your Grocery Cart</h2>
+          <p class="muted" id="cartSubtitle">Review your fresh picks before checkout.</p>
+        </div>
+        <button type="button" class="btn btn-outline" data-route="home">&larr; Continue Shopping</button>
+      </div>
+      <div id="cartContainer"></div>
+    </section>
+
+    <!-- FAKE PAYMENT GATEWAY VIEW -->
+    <section id="view-payment" class="view hidden" aria-label="Checkout and simulated payment gateway">
+      <div class="page-head">
+        <div>
+          <div class="demo-pill">DEMO PAYMENT GATEWAY • No real money is charged</div>
+          <h2>Checkout &amp; Payment</h2>
+        </div>
+        <button type="button" class="btn btn-outline" data-route="cart">&larr; Back to Cart</button>
+      </div>
+      <div id="paymentContainer"></div>
+    </section>
+
+    <!-- ORDERS VIEW -->
+    <section id="view-orders" class="view hidden" aria-label="Your orders">
+      <div class="page-head">
+        <div>
+          <h2>Your Orders</h2>
+          <p class="muted">Track active deliveries, view receipts, or reorder in one click.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-route="home">Shop More</button>
+      </div>
+      <div id="ordersContainer"></div>
+    </section>
+  </main>
+
+  <!-- Simulated Payment Processing Modal -->
+  <div id="paymentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+    <div class="modal-card">
+      <div class="spinner" id="paymentSpinner"></div>
+      <div class="success-check hidden" id="paymentSuccessIcon">✓</div>
+      <h3 id="paymentModalTitle">Connecting to Fresh Food Pay...</h3>
+      <p id="paymentModalText" class="muted">Please wait while we verify your demo transaction.</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-icon small" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+          </span>
+          <strong>Fresh Food</strong>
+        </div>
+        <p class="muted small-text">Your friendly neighborhood online grocery store. Farm-fresh vegetables, fruits, dairy, and daily essentials delivered fast.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Explore</h4>
+          <button type="button" data-route="home">Shop All</button>
+          <button type="button" data-route="wishlist">Saved Items</button>
+          <button type="button" data-route="orders">Track Orders</button>
+        </div>
+        <div>
+          <h4>Customer Care</h4>
+          <span>Support: help@freshfood.demo</span>
+          <span>Hours: 6:00 AM – 11:00 PM</span>
+          <span>Demo checkout — no real billing</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>&copy; 2026 Fresh Food. All rights reserved. Built with HTML, CSS &amp; Vanilla JS.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
